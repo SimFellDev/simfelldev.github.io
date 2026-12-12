@@ -5,35 +5,66 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SimFell</title>
     <base href="/" />
-    <!-- Game icons come from the Codex CDN: connect before the first one is asked for. -->
+    <meta name="simfell-bundle" content="_framework/simfell.4c05c0139149ae0ac85db4b7d84e56cd153bb7b8d46ffd38660bb855ba8a18b1.tar.gz" />
     <link rel="preconnect" href="https://cdn.codex.fellowshipanalyzer.com" />
-    <!-- The build fills in each build's file names: the fingerprint placeholders and the import map. -->
     <link rel="stylesheet" href="_content/FellowshipSim.UI/css/app.css" />
     <link rel="stylesheet" href="_content/FellowshipSim.UI/css/design-system.css" />
     <link rel="stylesheet" href="FellowshipSim.Web.styles.css" />
+    <link rel="stylesheet" href="splash.css" />
     <link rel="icon" href="data:," />
     <script type="importmap">{
   "imports": {
-    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.w3qd1tpl0e.js",
-    "./_framework/dotnet.js": "./_framework/dotnet.bfnihwrjuv.js",
-    "./_framework/dotnet.native.js": "./_framework/dotnet.native.appdvztoes.js",
-    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.v2rwe8u38b.js"
+    "./_framework/blazor.webassembly.js": "./_framework/blazor.webassembly.sqtsbfbg9z.js",
+    "./_framework/dotnet.js": "./_framework/dotnet.m9vuts6zs3.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.xfjm4kxa0n.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.l54crp4aof.js"
   },
   "scopes": {},
   "integrity": {
-    "./_framework/blazor.webassembly.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/blazor.webassembly.w3qd1tpl0e.js": "sha256-lDXsDYFgm62F+YUvxES7IOTCXYpiHpU3uR45YdC6mq4=",
-    "./_framework/dotnet.bfnihwrjuv.js": "sha256-F+gEzTu9uBkFNzgMHHmntPVbz7JDFWchmDg2REuZCtw=",
-    "./_framework/dotnet.js": "sha256-F+gEzTu9uBkFNzgMHHmntPVbz7JDFWchmDg2REuZCtw=",
-    "./_framework/dotnet.native.appdvztoes.js": "sha256-Xn7xyo0GR0pFKl8y7HQiOO4xj8Cmatpv4vCk3r4Y1xQ=",
-    "./_framework/dotnet.native.js": "sha256-Xn7xyo0GR0pFKl8y7HQiOO4xj8Cmatpv4vCk3r4Y1xQ=",
-    "./_framework/dotnet.runtime.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U=",
-    "./_framework/dotnet.runtime.v2rwe8u38b.js": "sha256-6SBqDbLLy460Bxd7wMZoiO97hZfLTuF+HRhWT3elS7U="
+    "./_framework/blazor.webassembly.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/blazor.webassembly.sqtsbfbg9z.js": "sha256-bENDTeVDygKcWY0OWLqeiW3G77gsr9+HwOycG+C0gYA=",
+    "./_framework/dotnet.js": "sha256-ykaM2Znu6Pc+0oJD8q/OyiVn7ni0B+O7YrRQ6+jlTjQ=",
+    "./_framework/dotnet.m9vuts6zs3.js": "sha256-ykaM2Znu6Pc+0oJD8q/OyiVn7ni0B+O7YrRQ6+jlTjQ=",
+    "./_framework/dotnet.native.js": "sha256-7e+WTXnZ2M52r23dW7rjW68gqfihe9T3IIaXll3fZTk=",
+    "./_framework/dotnet.native.xfjm4kxa0n.js": "sha256-7e+WTXnZ2M52r23dW7rjW68gqfihe9T3IIaXll3fZTk=",
+    "./_framework/dotnet.runtime.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE=",
+    "./_framework/dotnet.runtime.l54crp4aof.js": "sha256-CV91s0qrgeRX6YQJtZMc3TAjlZUHYJFvXPEmv2nIgjE="
   }
 }</script>
 </head>
 <body>
-    <div id="app"><p style="padding: 24px; color: #a1a1aa; font-family: Inter, system-ui, sans-serif">Loading SimFell…</p></div>
-    <script src="_framework/blazor.webassembly.w3qd1tpl0e.js"></script>
+    <div id="app">
+        <div class="splash">
+            <div class="splash-brand">
+                <h1 class="splash-name"><span class="white">SIM</span>FELL</h1>
+                <p class="splash-tagline">Fellowship simulator</p>
+            </div>
+            <div class="splash-bar" role="progressbar" aria-label="Loading SimFell">
+                <div class="splash-bar-fill"></div>
+            </div>
+            <p class="splash-status" id="splash-status" role="status">Loading runtime…</p>
+        </div>
+    </div>
+    <div class="modal-layer splash-error" id="splash-error" hidden>
+        <div class="modal small-dialog" role="alertdialog" aria-modal="true" aria-labelledby="splash-error-title"
+             aria-describedby="splash-error-text">
+            <div class="modal-head">
+                <h2 class="splash-error-title" id="splash-error-title">SimFell did not load</h2>
+            </div>
+            <div class="dialog-body">
+                <p id="splash-error-text"></p>
+                <details class="splash-error-details">
+                    <summary>Details for a bug report</summary>
+                    <pre class="splash-error-detail" id="splash-error-detail"></pre>
+                </details>
+                <div class="row dialog-actions">
+                    <button type="button" id="splash-reload">Reload</button>
+                    <button type="button" id="splash-reset">Reset cache</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="splash.js"></script>
+    <script src="_framework/blazor.webassembly.sqtsbfbg9z.js" id="blazor-script" autostart="false"></script>
 </body>
 </html>
