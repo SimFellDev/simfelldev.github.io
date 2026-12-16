@@ -4607,6 +4607,53 @@ td.two span[b-gf111z7je7] {
   border-bottom-color: var(--heading);
 }
 
+/* _content/FellowshipSim.UI/Pages/PartyCompositionCard.razor.rz.scp.css */
+.choices[b-uxs9dl7k6v] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0 6px;
+}
+
+.choice[b-uxs9dl7k6v] {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--input);
+  cursor: pointer;
+}
+
+.choice input[b-uxs9dl7k6v] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice strong[b-uxs9dl7k6v] {
+  font-size: 15px;
+}
+
+.choice.on[b-uxs9dl7k6v] {
+  border-color: var(--accent);
+  background: var(--selected);
+}
+
+.fields[b-uxs9dl7k6v] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 40px;
+  margin-top: 14px;
+}
+
+@media (max-width: 640px) {
+  .choices[b-uxs9dl7k6v] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 /* _content/FellowshipSim.UI/Pages/PullItem.razor.rz.scp.css */
 .pull[b-nls708qibr] {
   border: 1px solid var(--border);
